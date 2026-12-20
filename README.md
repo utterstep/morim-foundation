@@ -22,7 +22,6 @@ index.html, ru/, he/   generated pages, committed (and schools/, pisa-2025/)
 css/ js/ assets/       copied from src/ by the build, committed
 site/                  redirects from the old /site/ preview URLs to the root
 tests/                 node --test, zero dependencies
-docs/plans/static-redesign.md   the decisions behind this port
 ```
 
 ### Build and preview
@@ -87,11 +86,8 @@ are served locally from `src/assets/fonts/` (copied to `assets/fonts/`).
 
 ### Photographs
 
-`assets/photo-landscape-*.webp` and `assets/photo-portrait-*.webp` are the two
-workshop scans, used in both the Tbilisi results and the pilot photo stack.
-`assets/camp-landscape-*.webp` is the Tbilisi camp section's photo, from
-`session-photos/Day2 (Kids)/R0016201.JPG` (the children's day, 12 Aug 2026). Each
-ships as a ladder of widths; the `photo()` macro emits them as a `srcset` of width
+`assets/camp-square-*.webp` is the Tbilisi camp section's photo. It ships as a
+ladder of widths; the `photo()` macro emits them as a `srcset` of width
 descriptors with a `sizes` value per placement. The app icons on this year's
 theme cards (`assets/hero-app-*.webp`, named for the hero collage they came
 from) do the same inline.
@@ -141,7 +137,7 @@ The PR used shadcn/Base UI components; here they are native elements plus small 
 | FAQ accordion | `<details>` with animated height | `src/js/disclosure.js` |
 | Tbilisi story ("Learn more") | button + `aria-expanded` region | `src/js/disclosure.js` |
 | Contact / social dialogs, mobile menu | `<dialog>` | `src/js/dialog.js`, `src/js/mobile-menu.js` |
-| Location filter | button + `role="listbox"` | `src/js/listbox.js`, `src/js/programs.js` |
+| Location filter | `role="tablist"` | `src/js/tabs.js`, `src/js/programs.js` |
 
 Timings and easings match the PR; `src/css/widgets.css` holds the structural styles.
 
