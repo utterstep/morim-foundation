@@ -3,8 +3,8 @@
 // than hidden (so the floating Apply rail and the FLIP animation see the
 // same DOM React produced).
 
-import { startTabs } from './tabs.js?v=1848bacb';
-import { captureProgramLayout, animateProgramLayout } from './program-motion.js?v=1848bacb';
+import { startTabs } from './tabs.js?v=84d7d30c';
+import { captureProgramLayout, animateProgramLayout } from './program-motion.js?v=84d7d30c';
 
 /**
  * @param {HTMLElement} programs  the `.programs` element

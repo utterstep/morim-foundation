@@ -68,6 +68,10 @@ PAGES = {
     "home": {"path": "", "feature": "pisa-2025"},
     "schools": {"path": "schools/", "back": "#audiences"},
     "pisa-2025": {"path": "pisa-2025/", "article": "articles/pisa-2025", "langs": ("en",)},
+    # Morim Lab: a page of its own, written like an article, one file per
+    # language (src/lab/lab.<lang>.html.j2), so a language goes live when its
+    # copy has been reviewed. The landing links to it where it exists.
+    "lab": {"path": "lab/", "lab": "lab/lab", "langs": ("en",), "back": "#audiences"},
 }
 FEATURE_ID = "research"  # the desk section's id on the landing (template.html.j2)
 
@@ -189,6 +193,10 @@ def render(out: Path) -> None:
             article=f"{spec['article']}.{lang}.html.j2" if "article" in spec else None,
             # The article the landing features, if any (home only).
             feature=featured(lang) if not page_path else None,
+            # The lab page's own file (title, copy), in this language.
+            lab=f"{spec['lab']}.{lang}.html.j2" if "lab" in spec else None,
+            # Where the landing's links to the lab page lead, if it exists in this language.
+            lab_href=PAGES["lab"]["path"] if not page_path and lang in page_langs(PAGES["lab"]) else None,
             feature_id=FEATURE_ID,
             back=back_target(page, spec, lang),
             # This language's landing, relative to the page ("" on the landing).

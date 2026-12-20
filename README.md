@@ -77,6 +77,25 @@ written in. The first is the PISA 2025 note at `/pisa-2025/`, in English.
   before the team.
   The article's Back pill returns to the desk.
 
+### The lab page
+
+Morim Lab has a page of its own at `/lab/`, built like an article: only in
+the languages it is written in.
+
+- Its copy and markup live in `src/lab/lab.<lang>.html.j2`: the title, the
+  description, the questions and a `body()` macro (cover, the letter, what a
+  participant signs up for, who it is for, the people, the questions).
+  `src/css/lab.css` styles it; the landing loads that stylesheet too, for the
+  few blocks its teachers pane shares with the page.
+- It is the `lab` entry of `PAGES` in `build.py`. A translation is one more
+  file (`lab.he.html.j2`) and its language in `langs`. The landing links to
+  the page (the line under Apply in the hero, "How Morim Lab works" in the
+  pane) only in the languages where it exists.
+- Its Apply buttons lead to the landing's form with `src=lab` in place of
+  `src=landing`.
+- The landing's side of the lab is ordinary copy in `src/i18n/`: the first
+  row of `programs.teachers`, `fellowship`, `scholarship`, `faq`.
+
 ### Typography
 
 English uses Alpina with Stefan for handwritten accents. Russian uses Spectral

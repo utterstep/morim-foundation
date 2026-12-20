@@ -133,6 +133,7 @@
       {% if row.cost %}<p><span>{{ t.programs.cost }}</span><em class="offer-meta-cost">{{ row.cost }}</em></p>{% endif %}
       {% if row.frequency is defined %}<p><span>{{ row.frequency_label | default(t.programs.frequency) }}</span><em class="offer-meta-frequency">{{ row.frequency }}</em></p>{% endif %}
       {% if row.next is defined %}<p><span>{{ t.programs.next }}</span>{{ row.next }}</p>{% endif %}
+      {% if row.length is defined %}<p><span>{{ t.programs.length }}</span>{{ row.length }}</p>{% endif %}
       <p><span>{{ t.programs.where }}</span>{{ row.where }}</p>
     </div>
   </article>
@@ -196,6 +197,8 @@
 {% if article %}{% import article as a with context %}{% endif %}
 {# The article the landing features: its note's and desk's copy is `f.teaser`. #}
 {% if feature %}{% import feature.file as f with context %}{% endif %}
+{# The lab page brings its own title and copy too: `lb.title`, `lb.body()`. #}
+{% if lab %}{% import lab as lb with context %}{% endif %}
 <!DOCTYPE html>
 <html lang="{{ lang }}" dir="{{ dir }}">
 <head>
@@ -204,6 +207,9 @@
   {% if page == 'schools' %}
   <title>{{ t.partners.title }} · Morim Foundation</title>
   <meta name="description" content="{{ t.partners.lead }}">
+  {% elif lab %}
+  <title>{{ lb.title }} · Morim Foundation</title>
+  <meta name="description" content="{{ lb.description }}">
   {% elif article %}
   <title>{{ a.title }} · Morim Foundation</title>
   <meta name="description" content="{{ a.description }}">
@@ -228,8 +234,8 @@
   <meta name="twitter:card" content="summary_large_image">
   {% else %}
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ t.meta.og_title }}">
-  <meta property="og:description" content="{{ t.meta.description }}">
+  <meta property="og:title" content="{{ lb.title if lab else t.meta.og_title }}">
+  <meta property="og:description" content="{{ lb.description if lab else t.meta.description }}">
   <meta property="og:site_name" content="Morim Foundation">
   <meta property="og:locale" content="{{ t.meta.locale }}">
   <meta name="twitter:card" content="summary">
@@ -284,6 +290,10 @@
   {% if article %}
   <link rel="stylesheet" href="{{ root }}css/article.css?v={{ v }}">
   {% endif %}
+  {# The lab page's blocks, and the few the landing's pane shares with it. #}
+  {% if lab or page == 'home' %}
+  <link rel="stylesheet" href="{{ root }}css/lab.css?v={{ v }}">
+  {% endif %}
   <script src="{{ root }}js/page-slide.js?v={{ v }}"></script>
   {# Without JS the side panels read in place as sections; their openers
      and close buttons have nothing to do. #}
@@ -319,6 +329,8 @@
   {% include 'schools.html.j2' %}
   {% elif article %}
   {% include 'article.html.j2' %}
+  {% elif lab %}
+  {{ lb.body() }}
   {% else %}
   {# The hero says the claim once and shows why: on the start side the
      headline, the lead and the one Apply above the fold; on the end side
@@ -336,7 +348,7 @@
       <p class="hero-lead">{{ t.hero.lead }}</p>
       <p class="hero-actions">
         {{ apply_button('button hero-apply') }}
-        <span class="hero-next">{{ t.hero.next_label }} {{ current.next }} · <a href="#scholarship">{{ t.hero.next_terms }}</a></span>
+        <span class="hero-next">{{ t.hero.next_label }} {{ current.next }} · <a href="#scholarship">{{ t.hero.next_terms }}</a>{% if lab_href %} · <a href="{{ lab_href }}">{{ t.hero.next_link }}</a>{% endif %}</span>
       </p>
     </div>
     <ol class="hero-years" aria-label="{{ t.hero.years_aria }}">
@@ -406,30 +418,6 @@
         <h3>{{ year.next_title }}</h3>
         <p class="year-next-note">{{ year.next_note }}</p>
       </article>
-    </div>
-  </section>
-
-  {# The program as a sequence (Vlad, 23.10): four steps in order, the number
-     in the handwritten hand; the theses ("more than half of the program",
-     "every week, in a small group") sit inside the body as <mark> with the
-     marker stroke (George, 23.10). The pen line under the steps says what
-     holds still while the year's themes change. #}
-  <section class="how" id="how-it-works" aria-labelledby="how-title">
-    <div class="wwd-steps">
-      <h2 class="how-title" id="how-title">{{ t.what_we_do.how_it_works.heading }}</h2>
-      <ol class="wwd-steps-list">
-        {% for s in t.what_we_do.how_it_works.steps %}
-        <li class="wwd-step">
-          <span class="wwd-step-num" aria-hidden="true">{{ loop.index }}</span>
-          <h4>{{ s.title }}</h4>
-          <p>{{ s.body_html }}</p>
-        </li>
-        {% endfor %}
-      </ol>
-      <div class="prose wwd-steps-close">
-        <p class="beat-note wwd-note">{{ t.what_we_do.practice_note }}</p>
-        <p>{{ t.what_we_do.how_it_works.note }}</p>
-      </div>
     </div>
   </section>
 
@@ -510,9 +498,14 @@
       {% set current = t.programs.teachers[0] %}
       <h2 class="display" id="fellowship-title"><span class="offer-kicker">{{ current.kicker }}</span> {{ current.title_html }}</h2>
       {{ program_offer(current, 'fellowship-title', t.programs.apply_now) }}
+      {# The way on to the lab's own page, where it exists in this language. #}
+      {% if lab_href %}
+      <p class="offer-more-line"><a class="text-link offer-more" href="{{ lab_href }}"><span>{{ t.fellowship.more }}</span><svg class="promo-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      {% endif %}
+      {# A short teaser: the letter to teachers is on the lab page. #}
       <div class="prose fellowship-intro">
         {% for p in t.fellowship.intro %}
-        <p>{% if loop.first %}{{ t.fellowship.title_html | striptags }} {% endif %}{{ p }}</p>
+        <p>{{ p }}</p>
         {% endfor %}
       </div>
       {# What the intensives work on this year, as questions in the scribble
@@ -525,6 +518,7 @@
           {% endfor %}
         </div>
       </div>
+      <p class="lab-later">{{ t.fellowship.later_before }}<a href="{{ t.links.survey }}">{{ t.fellowship.later_link }}</a>{{ t.fellowship.later_after }}</p>
       {% if t.programs.teachers | length > 1 %}{{ programs('teachers') }}{% endif %}
     </div>
 
@@ -575,7 +569,7 @@
       <p>{{ p }}</p>
       {% endfor %}
     </div>
-    <dl class="scholarship-terms">
+    <dl class="scholarship-terms terms-{{ t.scholarship.terms | length }}">
       {% for term in t.scholarship.terms %}
       <div><dt>{{ term.label }}</dt><dd>{{ term.value }}</dd></div>
       {% endfor %}
