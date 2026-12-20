@@ -141,7 +141,7 @@ test('every switcher entry is a link or a disabled placeholder; English always l
 
 test('native widgets are in the markup', () => {
   const html = read(pages.en);
-  assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 5);
+  assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 6);
   assert.match(html, /<dialog class="morim-dialog" id="dialog-social"/);
   // The programs location filter reuses the audience tabs; partner shapes are cards.
   // With the current program pinned under the fellowship heading, the list
@@ -165,14 +165,17 @@ function assertOfferTerms(terms, row, t) {
   assert.doesNotMatch(terms, /popover/);
   const meta = terms.slice(terms.indexOf('offer-meta'));
   const fields = [...meta.matchAll(/<p><span>([^<]+)<\/span>(?:<em class="[^"]+">)?([^<]+)/g)].map((m) => [m[1], m[2]]);
+  // An offer shows the fields its row has: the lab has no frequency and a length, the coordinators' program the reverse.
   assert.deepEqual(fields, [
     [t.programs.cost, row.cost],
     // A program may name the frequency row itself (Vlad, 26.10: "Cohorts start" / "New training cohorts").
-    [row.frequency_label ?? t.programs.frequency, row.frequency],
+    ...('frequency' in row ? [[row.frequency_label ?? t.programs.frequency, row.frequency]] : []),
     [t.programs.next, row.next],
+    ...('length' in row ? [[t.programs.length, row.length]] : []),
     [t.programs.where, row.where],
   ]);
-  assert.ok(meta.includes(`<em class="offer-meta-cost">${row.cost}</em>`) && meta.includes(`<em class="offer-meta-frequency">${row.frequency}</em>`));
+  assert.ok(meta.includes(`<em class="offer-meta-cost">${row.cost}</em>`));
+  if ('frequency' in row) assert.ok(meta.includes(`<em class="offer-meta-frequency">${row.frequency}</em>`));
   assert.ok(!('when' in row));
   assert.doesNotMatch(terms, /program-cost|program-row|<h4>|apply-button/);
   const order = ['offer-tags', 'offer-meta'].map((k) => terms.indexOf(k));
@@ -285,8 +288,8 @@ test('the Tbilisi camp is its own section before the offers, expanding its story
     assert.ok(camp[1].indexOf('id="tbilisi-details"') < camp[1].indexOf('class="camp-story"'), `${page}: story, then the quote`);
     assert.doesNotMatch(camp[1], /<dialog|data-dialog/);
     assert.doesNotMatch(html, /id="tbilisi-results"|side-panel-promo/);
-    // The proof comes ahead of the ask: after the steps, before the audiences.
-    const order = ['id="how-it-works"', 'id="tbilisi-camp"', 'id="audiences"', 'id="team"'].map((k) => html.indexOf(k));
+    // The proof comes ahead of the ask: after this year's themes, before the audiences.
+    const order = ['id="this-year"', 'id="tbilisi-camp"', 'id="audiences"', 'id="team"'].map((k) => html.indexOf(k));
     assert.ok(order.every((at) => at > 0), `${page}: sections`);
     assert.deepEqual([...order].sort((a, b) => a - b), order, `${page}: order`);
   }
@@ -369,12 +372,12 @@ test('the hero is the claim, one Apply, and the years as a list', () => {
 });
 
 // The frame, the year, the steps: three sections between the hero and the proof.
-test('the frame, this year’s themes and the steps follow the hero in order', () => {
+test('the frame and this year’s themes follow the hero in order; the steps left with the course', () => {
   for (const [lang, page] of Object.entries(pages)) {
     const html = read(page);
     const t = JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.json`, import.meta.url), 'utf8'));
     const w = t.what_we_do;
-    const order = ['class="hero ', 'id="what-we-do"', 'id="this-year"', 'id="how-it-works"', 'id="tbilisi-camp"'].map((k) => html.indexOf(k));
+    const order = ['class="hero ', 'id="what-we-do"', 'id="this-year"', 'id="tbilisi-camp"'].map((k) => html.indexOf(k));
     assert.ok(order.every((at) => at > 0), `${page}: sections`);
     assert.deepEqual([...order].sort((a, b) => a - b), order, `${page}: order`);
     const stance = /<section class="stance" id="what-we-do" aria-labelledby="what-we-do-title">([\s\S]*?)<\/section>/.exec(html)?.[1] ?? '';
@@ -386,10 +389,8 @@ test('the frame, this year’s themes and the steps follow the hero in order', (
     assert.deepEqual([...year.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), [...w.year.themes.map((theme) => theme.title), w.year.next_title], `${page}: two themes and the open card`);
     // The theme icons are decoration.
     for (const [img] of year.matchAll(/<img [^>]*>/g)) assert.match(img, / alt="" /, `${page}: ${img}`);
-    const how = /<section class="how" id="how-it-works" aria-labelledby="how-title">([\s\S]*?)<\/section>/.exec(html)?.[1] ?? '';
-    assert.ok(how.includes(`<h2 class="how-title" id="how-title">${w.how_it_works.heading}</h2>`), `${page}: steps heading`);
-    assert.deepEqual([...how.matchAll(/<h4>([^<]+)<\/h4>/g)].map((m) => m[1]), w.how_it_works.steps.map((step) => step.title), `${page}: steps`);
-    assert.ok(how.includes(`<p class="beat-note wwd-note">${w.practice_note}</p>`), `${page}: pen line`);
+    // The four steps described the course (intensive, clubs, mentor, own class); Morim Lab's rhythm is on its own page.
+    assert.doesNotMatch(html, /id="how-it-works"/, `${page}: no steps section`);
   }
 });
 
@@ -527,4 +528,19 @@ test('the English landing sets the PISA article on a desk between the scholarshi
   for (const figure of ['14%', '(OECD: 7%)', '34%', '19.7%']) assert.ok(desk[1].includes(figure) && article.includes(figure), figure);
   assert.doesNotMatch(desk[1], /class="button|data-apply/, 'no second call to action');
   for (const lang of ['ru', 'he']) assert.doesNotMatch(read(pages[lang]), /class="desk"/, `${lang}: no desk`);
+});
+
+test('Morim Lab has a page of its own, in the languages it is written in', () => {
+  const html = read('lab/index.html');
+  assert.match(html, /<title>Morim Lab on Lesson Analysis and Design · Morim Foundation<\/title>/);
+  assert.ok(html.includes('<link rel="canonical" href="https://morim.foundation/lab/">'), 'canonical');
+  for (const lang of ['ru', 'he']) assert.ok(!existsSync(join(site, lang, 'lab')), `no ${lang} build of the lab page`);
+  // The name is one title in two lines; the letter is there once; Apply is marked as coming from the lab page.
+  assert.match(html, /<h1 class="display" id="cover-title">[\s\S]*?Morim Lab <span class="lab-cover-name">on Lesson Analysis and Design<\/span><\/h1>/);
+  assert.equal((html.match(/Dear teachers,/g) ?? []).length, 1);
+  assert.match(html, /href="https:\/\/survey\.morim\.foundation\/s\/join-v1\?src=lab&lang=en"/);
+  assert.match(html, /<a class="back-float" href="\.\.\/#audiences">/);
+  // The landing leads to it where it exists, and only there.
+  assert.match(read(pages.en), /<a class="text-link offer-more" href="lab\/">/);
+  for (const lang of ['ru', 'he']) assert.doesNotMatch(read(pages[lang]), /offer-more/, `${lang}: no link to a page that is not built`);
 });

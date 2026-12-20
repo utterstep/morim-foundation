@@ -1,0 +1,117 @@
+{#
+  Morim Lab, the lab's own page at /lab/ (build.py, PAGES): this file is its
+  English copy and markup. A translation is one more file beside it
+  (lab.he.html.j2) and its language in the page's `langs`.
+
+  The page runs: the cover (the name, one sentence, Apply), the team's
+  letter to teachers, what a participant signs up for, who it is for, the
+  people, the questions. Its styles are css/lab.css. Apply leads to the same
+  form as the landing, marked `src=lab`.
+#}
+{% set title = 'Morim Lab on Lesson Analysis and Design' %}
+{% set description = 'For teachers of grades 4–9 in Israel: three months on one problem from your own lessons, with a mentor every week and a small group of teachers. Free, with a grant for every participant. Starts January 2027.' %}
+{% set apply = t.links.survey | replace('src=landing', 'src=lab') %}
+{% set questions = [
+  {'q': 'Do I need a ready idea?', 'a': 'No. You need a real problem from your own lessons, and the wish to get to the bottom of it. Experience with projects, entrepreneurship or leadership is not required.'},
+  {'q': 'How much time does it take?', 'a': 'About eight hours a week for three months: one-to-one mentoring every week, a group session every two weeks, a meeting in Tel&nbsp;Aviv once a month, and the work in your own lessons.'},
+  {'q': 'What language is it in?', 'a': 'Group sessions are in English. One-to-one mentoring is in Hebrew, Russian or English, whichever suits you.'},
+  {'q': 'What does it cost?', 'a': 'Nothing. All participants receive financial grants to support their initiative. AI subscriptions during the program are paid for as well.'},
+  {'q': 'What about AI?', 'a': 'The lab is not about AI, and it is not a tool course. But we do train you to use AI tools well, and you put them to work on your own problem. Our position: teachers who use AI and teach children to use it, not AI in place of teachers.'},
+  {'q': 'What happens after I apply?', 'a': 'We read your application and invite you to a conversation with someone from the team. The cohort is small, twelve to fifteen teachers, and starts in January 2027.'},
+  {'q': 'I don’t fit the lab. Is there anything else?', 'a': 'A course for teachers follows later in 2027. Leave your details in the same form and we’ll write when it opens.'}
+] %}
+
+{% macro body() -%}
+<section class="lab-cover" id="cover" aria-labelledby="cover-title">
+  <p class="hero-note lab-cover-note"><strong>Morim Lab</strong> starts in January 2027. It is free, and every participant receives a <strong>financial grant</strong>.</p>
+  <h1 class="display" id="cover-title"><span class="offer-kicker">Morim Fellows</span> Morim Lab <span class="lab-cover-name">on Lesson Analysis and Design</span></h1>
+  <p class="lab-cover-lead">For teachers of grades 4–9: three months on one problem from your own lessons, with a mentor every week and a small group of teachers beside you.</p>
+  <p class="lab-cover-claim">A grant for every participant</p>
+  <p class="lab-cover-action"><a class="button apply-button offer-apply" href="{{ apply }}">Apply</a></p>
+  <p class="lab-cover-terms">Starts January 2027 · three months · free</p>
+</section>
+
+<section class="lab-mail" id="letter" aria-labelledby="letter-title">
+  <div class="lab-mail-body">
+    <h2 class="lab-salute" id="letter-title">Dear teachers,</h2>
+    <p class="lab-text">We are bringing together a community of engaged teachers to research and develop better educational practices for Israeli children.</p>
+    <p class="lab-text">We believe that the path to successful teaching runs through continuous analysis of, and reflection on, what happens in the classroom.</p>
+    <p class="lab-text">We believe that engaged professional teachers with practical skills equipped with AI tools can create easier and faster solutions to the problems that come up in their classrooms every day.</p>
+    <p class="lab-text">In the lab, we will learn to identify these problems in your classroom and look for solutions to them.</p>
+    <p class="lab-text">All participants receive financial grants to support their initiative.</p>
+    <p class="lab-sign">the Morim team</p>
+    <p class="lab-text lab-ps">P.S. Not your case this time? A course for teachers follows later in 2027. <a href="{{ apply }}">Leave your details</a> and we’ll write.</p>
+    <p class="lab-mail-action"><a class="button" href="{{ apply }}">Apply</a></p>
+  </div>
+</section>
+
+<section class="lab-means" id="means" aria-labelledby="means-title">
+  <p class="year-kicker">in practice</p>
+  <h2 class="year-title" id="means-title">What you sign up for</h2>
+  <ol class="lab-means-list">
+    <li><span class="lab-means-num" aria-hidden="true">1</span><span class="lab-means-text">Three months of working together</span><span class="lab-means-note">from January 2027, about 8 hours a week</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">2</span><span class="lab-means-text">A meeting in person, once a month</span><span class="lab-means-note">in Tel Aviv</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">3</span><span class="lab-means-text">A group session online, every two weeks</span><span class="lab-means-note">in English, 12–15 teachers</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">4</span><span class="lab-means-text">One-to-one mentoring, every week</span><span class="lab-means-note">online, in Hebrew, Russian or English</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">5</span><span class="lab-means-text">Your own practice, in your own lessons</span><span class="lab-means-note">changes tried with your real class</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">6</span><span class="lab-means-text">A grant for every participant</span><span class="lab-means-note">to support your initiative</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">7</span><span class="lab-means-text">Training in AI tools</span><span class="lab-means-note">subscriptions paid during the program</span></li>
+  </ol>
+</section>
+
+<section class="lab-for" id="who" aria-labelledby="for-title">
+  <div class="lab-for-head">
+    <p class="year-kicker">who it’s for</p>
+    <h2 class="year-title" id="for-title">Is this you?</h2>
+    <p class="lab-for-lead">Twelve to fifteen teachers, working on children’s motivation and attention.</p>
+  </div>
+  <ul class="lab-for-list">
+    <li><h3>Grades 4–9</h3><p>You teach in an Israeli school, in the later primary or the middle-school years. Any subject.</p></li>
+    <li><h3>Three years in</h3><p>You have taught in Israeli schools for at least three years, and you are in a classroom now.</p></li>
+    <li><h3>A real problem</h3><p>Something in your lessons isn’t working and you want to find out why. A ready idea or a project is not required.</p></li>
+    <li><h3>Ready to try</h3><p>You’re ready to look closely at your own lessons with the lab, and to try changes in ordinary lessons, with your real class.</p></li>
+    <li><h3>Working English</h3><p>Group sessions are in English. Mentoring can be in Hebrew, Russian or English.</p></li>
+  </ul>
+  <p class="lab-for-action"><a class="button" href="{{ apply }}">Apply</a></p>
+</section>
+
+<section class="team lab-team" id="people" aria-labelledby="people-title">
+  <div class="lab-team-head">
+    <p class="year-kicker">people behind the lab</p>
+    <h2 class="lab-h2" id="people-title">Who you’ll work with</h2>
+  </div>
+  <div class="team-columns">
+    {# The founder stays on the landing's team; here, the people teachers meet. #}
+    {% for p in t.team.people[1:] %}
+    <article class="person">
+      <img class="portrait" src="{{ root }}assets/{{ p.photo }}" alt="{{ p.name }}" width="420" height="510" loading="lazy">
+      <h3>{% if p.href %}<a href="{{ p.href }}" target="_blank" rel="noreferrer">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+      <p class="person-role">{{ p.role }}</p>
+      <p>{{ p.bio_html }}</p>
+    </article>
+    {% endfor %}
+    <article class="year-card year-card-next lab-mentors">
+      <h3>Mentors</h3>
+      <p>Every teacher in the lab works one-to-one with experts in education and in tech.</p>
+      <p class="year-next-note">names to be announced</p>
+    </article>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div class="faq-list">
+    {% for item in questions %}
+    <details class="faq-item" data-state="closed">
+      <summary class="faq-trigger">
+        {{ item.q }}
+        <svg class="faq-chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-answer">
+        <div class="faq-answer-body">{{ item.a }}</div>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{%- endmacro %}

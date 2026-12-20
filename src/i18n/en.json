@@ -2,7 +2,7 @@
   "_comment": "Source of truth for English copy. Values may contain inline HTML. Keys starting with an underscore are notes for editors and are ignored by the build and the parity test.",
   "meta": {
     "title": "Morim Foundation",
-    "description": "Programs for teachers and school coordinators in Israel: intensives, practice with children and real school cases, weekly mentoring, and a stipend for your time.",
+    "description": "Programs for teachers and school coordinators in Israel. Morim Lab: three months on a problem from your own lessons, with weekly mentoring and a grant for every participant.",
     "og_title": "Morim Foundation",
     "locale": "en_US"
   },
@@ -21,7 +21,7 @@
     },
     {
       "id": "fellowship",
-      "label": "Fellowship"
+      "label": "Morim Lab"
     },
     {
       "id": "leaders",
@@ -51,10 +51,10 @@
   },
   "hero": {
     "title_html": "Every year the classroom changes. <mark>The job doesn’t.</mark>",
-    "lead": "No course can prepare a teacher for every change, least of all the next one. What a teacher can learn is to adapt: to hold on to what the job is for, and rethink the rest. That is what our programs teach, starting with teachers of the later primary and early middle-school years.",
-    "note_html": "<strong>Free training</strong> for teachers and school coordinators. Participants receive <strong>financial support</strong>.",
-    "next_label": "Next cohort:",
-    "next_terms": "free, with a stipend",
+    "lead": "No course can prepare a teacher for every change, least of all the next one. What a teacher can learn is to adapt: to hold on to what the job is for, and rethink the rest. That is what our programs are for, starting with teachers of grades 4–9.",
+    "note_html": "<strong>Morim Lab</strong> starts in January 2027. Free, with a <strong>financial grant</strong> for every participant.",
+    "next_label": "Morim Lab starts",
+    "next_terms": "free, with a grant for every participant",
     "years_aria": "Six years in an Israeli classroom",
     "years": [
       {
@@ -95,7 +95,8 @@
     ],
     "next_year": "Next year",
     "next_year_text": "something else",
-    "scroll_hint": "Scroll"
+    "scroll_hint": "Scroll",
+    "next_link": "how it works"
   },
   "what_we_do": {
     "title_html": "Know the job.<br>Read the room.<br>Keep adapting.",
@@ -127,7 +128,7 @@
         },
         {
           "title": "AI",
-          "body": "Not another “grade homework with ChatGPT” course. Each cohort brainstorms what AI changes in its lessons, drawing on our team’s years in tech and AI education, then tests the three to five best ideas with children in the practice weeks."
+          "body": "Not another “grade homework with ChatGPT” course. Morim Lab is not an AI course either. But teachers in it are trained to use AI tools well, drawing on our team’s years in tech and AI education, and put them to work on problems from their own lessons."
         }
       ],
       "next_title": "Next year",
@@ -167,8 +168,8 @@
   "fellowship": {
     "title_html": "Dear <span class=\"word\">te<span class=\"glyph hand-a\" data-alt=\"caveat-bold\"><span class=\"sr-only\">a</span><span class=\"hand-a-ink\" aria-hidden=\"true\"></span></span>chers,</span>",
     "intro": [
-      "if you want a set of techniques that will last until retirement, this isn’t the program for you. If you want to stay good at the job while the world around it keeps changing, it is.",
-      "For now, Morim Fellows is for teachers of the later primary and early middle-school years, when many children start to lose interest in learning."
+      "If you want a set of techniques that will last until retirement, this isn’t the program for you. If you want to stay good at the job while the world around it keeps changing, it is.",
+      "Morim Lab is a lab, not a course: for three months you take a problem from your own lessons and work on it, with a mentor every week and a small group of teachers of grades 4–9 beside you."
     ],
     "questions_title": "This year’s questions",
     "questions_aria": "Ordinary questions, hard ones",
@@ -177,7 +178,11 @@
       "“how do you build motivation that doesn’t depend on grades?”",
       "“what is homework for, when a chatbot can do it?”",
       "“how do you start a lesson with a real question?”"
-    ]
+    ],
+    "more": "How Morim Lab works",
+    "later_before": "Not your case this time? A course for teachers follows later in 2027. ",
+    "later_link": "Leave your details",
+    "later_after": " and we’ll write."
   },
   "leaders": {
     "title_html": "Dear <span class=\"word\">coordinators,</span>",
@@ -219,7 +224,7 @@
     "when": "When",
     "cost": "Cost",
     "frequency": "How often",
-    "next": "Next",
+    "next": "Starts",
     "apply": "Apply",
     "apply_now": "Apply",
     "learn_more": "Learn more",
@@ -227,15 +232,13 @@
       {
         "id": "tel-aviv",
         "location": "tel-aviv",
-        "kicker": "Morim Fellows · 2026–27",
-        "title_html": "Same job,<br>new world",
-        "where": "Zoom + monthly meetings in Tel&nbsp;Aviv",
-        "frequency_label": "Cohorts start",
-        "frequency": "Monthly",
-        "next": "Dec 2026",
-        "scholarship": "Stipends for all participants!",
+        "kicker": "Morim Fellows",
+        "title_html": "Morim Lab <span class=\"lab-cover-name\">on Lesson Analysis and Design</span>",
+        "where": "Online + monthly meetings in Tel&nbsp;Aviv",
+        "next": "January 2027",
+        "scholarship": "A grant for every participant",
         "cost": "Free",
-        "cost_note": "Monthly"
+        "length": "3 months"
       }
     ],
     "leaders": [
@@ -296,7 +299,8 @@
       "caveat": "Encouraging results, but still from a small group in an unusually friendly setting. We’ll see how they hold up in regular classrooms."
     },
     "join": "Join",
-    "results_soon": "Results coming soon"
+    "results_soon": "Results coming soon",
+    "length": "Length"
   },
   "partners": {
     "title": "For schools and partners",
@@ -353,20 +357,24 @@
     "title": "FAQ",
     "questions": [
       {
-        "q": "Who is the Fellowship for?",
-        "a": "Practicing teachers in Israel who teach the later years of primary school or the first years of middle school, and who want to keep changing how they teach. If you work with another age group, get in touch anyway and tell us about your experience."
+        "q": "What is Morim Lab?",
+        "a": "Morim Lab on Lesson Analysis and Design is our program for teachers: three months in which you take a problem from your own lessons and work on it with a mentor and a small group of teachers. <a href=\"lab/\">Read how it works.</a>"
       },
       {
-        "q": "Is this an inquiry-based learning program?",
-        "a": "Inquiry is one of our tools, and the sharpest one we know for building curiosity and intrinsic motivation. But it is slow and it isn’t for every lesson, so we also teach when not to use it."
+        "q": "Who is it for?",
+        "a": "Practicing teachers of grades 4–9 in Israel, with at least three years in an Israeli school, who want to look closely at how they teach. If you work with another age group, get in touch anyway and tell us about your experience."
       },
       {
         "q": "What about AI?",
-        "a": "It is one of this year’s two themes, and we don’t treat it as a tool course. Each cohort works out what AI changes in its own lessons and tests the best ideas with children. Our position: teachers who use AI and teach children to use it, not AI in place of teachers."
+        "a": "It is one of this year’s two themes, and we don’t treat it as a tool course. Morim Lab is not about AI, but teachers in it are trained to use AI tools well and put them to work on problems from their own lessons. Our position: teachers who use AI and teach children to use it, not AI in place of teachers."
       },
       {
-        "q": "Do participants receive a stipend?",
-        "a": "Yes. Both teachers and coordinators receive a stipend. The amount and payment arrangements will be provided with the details of each program."
+        "q": "Is there financial support?",
+        "a": "Yes. All participants in Morim Lab receive financial grants to support their initiative, and coordinators in Morim Leaders receive a stipend. The amount and payment arrangements will be provided with the details of each program."
+      },
+      {
+        "q": "Will there be a course as well?",
+        "a": "Yes. A course for teachers follows later in 2027. Leave your details in the form and we’ll write when it opens."
       },
       {
         "q": "Can a school or municipality work with Morim?",
@@ -398,31 +406,19 @@
     "legal_html": "© 2026, The Foundation for Teachers Growth LTD<br>Company Number: 517356374"
   },
   "scholarship": {
-    "title": "Stipends for participation!",
+    "title": "Free, and funded",
     "body": [
-      "You have more than enough work without us, so we pay participants a stipend for both the training and the practice with children.",
+      "You have more than enough work without us. So our programs cost you nothing, and we put money behind them.",
       "If we believe a teacher’s time matters, it makes sense to act like it."
     ],
     "terms": [
       {
-        "label": "How often",
-        "value": "Monthly"
+        "label": "Morim Lab, for teachers",
+        "value": "A financial grant for every participant, to support their initiative. AI subscriptions are paid as well."
       },
       {
-        "label": "Who gets it",
-        "value": "Every teacher in the program"
-      },
-      {
-        "label": "How to get it",
-        "value": "No separate application: it comes with your place"
-      },
-      {
-        "label": "What it asks",
-        "value": "Attend the sessions and lead your club lessons"
-      },
-      {
-        "label": "Amount",
-        "value": "Announced before the program starts"
+        "label": "Morim Leaders, for coordinators",
+        "value": "A stipend for every participant"
       }
     ]
   }

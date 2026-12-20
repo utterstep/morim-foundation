@@ -1,21 +1,21 @@
 // Entry point. Wires the static page up in the same order the React tree
 // mounted its effects in PR #3 (website/app/home-content.tsx).
 
-import { startPageMotion } from './lib/page-motion.js?v=1848bacb';
-import { startCardDepth } from './lib/card-depth.js?v=1848bacb';
-import { watchApplyButtons } from './lib/floating-apply.js?v=1848bacb';
-import { startFloatingHeader } from './header.js?v=1848bacb';
-import { initDialogs } from './dialog.js?v=1848bacb';
-import { startMobileMenu } from './mobile-menu.js?v=1848bacb';
-import { initDetails, initExpander } from './disclosure.js?v=1848bacb';
-import { watchProgramMotionPreference } from './program-motion.js?v=1848bacb';
-import { startPrograms } from './programs.js?v=1848bacb';
-import { startLanguage } from './lang.js?v=1848bacb';
-import { startNavMenu } from './nav-menu.js?v=1848bacb';
-import { startScrollHint } from './scroll-hint.js?v=1848bacb';
-import { startAudiences } from './audiences.js?v=1848bacb';
-import { dealHandLetters } from './hand-a.js?v=1848bacb';
-import { startMarginNote } from './margin-note.js?v=1848bacb';
+import { startPageMotion } from './lib/page-motion.js?v=84d7d30c';
+import { startCardDepth } from './lib/card-depth.js?v=84d7d30c';
+import { watchApplyButtons } from './lib/floating-apply.js?v=84d7d30c';
+import { startFloatingHeader } from './header.js?v=84d7d30c';
+import { initDialogs } from './dialog.js?v=84d7d30c';
+import { startMobileMenu } from './mobile-menu.js?v=84d7d30c';
+import { initDetails, initExpander } from './disclosure.js?v=84d7d30c';
+import { watchProgramMotionPreference } from './program-motion.js?v=84d7d30c';
+import { startPrograms } from './programs.js?v=84d7d30c';
+import { startLanguage } from './lang.js?v=84d7d30c';
+import { startNavMenu } from './nav-menu.js?v=84d7d30c';
+import { startScrollHint } from './scroll-hint.js?v=84d7d30c';
+import { startAudiences } from './audiences.js?v=84d7d30c';
+import { dealHandLetters } from './hand-a.js?v=84d7d30c';
+import { startMarginNote } from './margin-note.js?v=84d7d30c';
 
 const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const FAQ_MOTION = { duration: 250, easing: EASING, fade: 200 };
