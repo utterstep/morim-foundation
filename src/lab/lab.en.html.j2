@@ -78,12 +78,12 @@
 <section class="team lab-team" id="people" aria-labelledby="people-title">
   <div class="lab-team-head">
     <p class="year-kicker">people behind the lab</p>
-    <h2 class="lab-h2" id="people-title">Who you’ll work with</h2>
+    <h2 class="lab-h2" id="people-title">The team</h2>
   </div>
-  <div class="team-columns people-4">
-    {# The founder stays on the landing's team; here, the people teachers
-       meet, the CEO last, then the mentors' card: four in a row. #}
-    {% for p in t.team.people[2:] + [t.team.people[1]] %}
+  <div class="team-columns people-{{ t.team.people | length }}">
+    {# The team as on the landing, in the same order; the mentors' card
+       sits under the row. #}
+    {% for p in t.team.people %}
     <article class="person">
       <img class="portrait" src="{{ root }}assets/{{ p.photo }}" alt="{{ p.name }}" width="420" height="510" loading="lazy">
       <h3>{% if p.href %}<a href="{{ p.href }}" target="_blank" rel="noreferrer">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
@@ -91,10 +91,12 @@
       <p>{{ p.bio_html }}</p>
     </article>
     {% endfor %}
+  </div>
+  <div class="team-note">
     <article class="year-card year-card-next lab-mentors">
-      <h3>Mentors</h3>
-      <p>Every teacher in the lab works one-to-one with experts in education and in tech.</p>
-      <p class="year-next-note">names to be announced</p>
+        <h3>Mentors</h3>
+        <p>Every teacher in the lab works one-to-one with experts in education and in tech.</p>
+        <p class="year-next-note">names to be announced</p>
     </article>
   </div>
 </section>
