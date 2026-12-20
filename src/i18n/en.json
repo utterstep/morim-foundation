@@ -9,7 +9,8 @@
   "links": {
     "survey": "https://survey.morim.foundation/s/join-v1?src=landing&lang=en",
     "email": "mailto:contact@morim.foundation",
-    "partners": "mailto:contact@morim.foundation?subject=Partnership%20with%20Morim%20Foundation"
+    "partners": "mailto:contact@morim.foundation?subject=Partnership%20with%20Morim%20Foundation",
+    "lab": "https://forms.gle/KM3tS3tB9vg9WmVC8"
   },
   "switcher": {
     "label": "Language"
@@ -381,7 +382,7 @@
       },
       {
         "q": "Will there be a course as well?",
-        "a": "Yes. A course for teachers follows later in 2027. Leave your details in the form and we’ll write when it opens."
+        "a": "Yes. A course for teachers follows later in 2027. <a href=\"{survey}\">Leave your details</a> and we’ll write when it opens."
       },
       {
         "q": "Can a school or municipality work with Morim?",

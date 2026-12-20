@@ -64,8 +64,10 @@
 {% endcall %}
 {%- endmacro %}
 
-{% macro apply_button(class, label=none) -%}
-<a class="{{ class }}" href="{{ t.links.survey }}" data-apply>{{ label or t.programs.apply }}</a>
+{# Apply leads to the general form unless the caller names another: the
+   lab's own enrollment form for the hero and the teachers' pane. #}
+{% macro apply_button(class, label=none, href=none) -%}
+<a class="{{ class }}" href="{{ href or t.links.survey }}" data-apply>{{ label or t.programs.apply }}</a>
 {%- endmacro %}
 
 {# The workshop scans (see README, "Photographs").
@@ -124,7 +126,7 @@
    that heading's id). The terms follow straight on the plum: the
    scholarship word (a link down to the scholarship band), then a card of the fields the row
    has (Cost, How often, Next, Where); the Apply stands apart below. #}
-{% macro program_offer(row, heading, action=none) -%}
+{% macro program_offer(row, heading, action=none, href=none) -%}
 <div class="program-offer">
   <article class="offer-terms" id="program-{{ row.id }}" data-program="{{ row.id }}" aria-labelledby="{{ heading }}">
     {% set scholarship = row.scholarship if row.scholarship is defined else none %}
@@ -137,7 +139,7 @@
       <p><span>{{ t.programs.where }}</span>{{ row.where }}</p>
     </div>
   </article>
-  {{ apply_button('button apply-button offer-apply', action) }}
+  {{ apply_button('button apply-button offer-apply', action, href) }}
 </div>
 {%- endmacro %}
 
@@ -347,7 +349,7 @@
       <h1 id="hero-title">{{ t.hero.title_html }}</h1>
       <p class="hero-lead">{{ t.hero.lead }}</p>
       <p class="hero-actions">
-        {{ apply_button('button hero-apply') }}
+        {{ apply_button('button hero-apply', href=t.links.lab) }}
         <span class="hero-next">{{ t.hero.next_label }} {{ current.next }} · <a href="#scholarship">{{ t.hero.next_terms }}</a>{% if lab_href %} · <a href="{{ lab_href }}">{{ t.hero.next_link }}</a>{% endif %}</span>
       </p>
     </div>
@@ -369,7 +371,7 @@
      scrolled off and no Apply (hero, offers, footer) is in view. Not a
      [data-apply] itself, or it would hide on its own appearance. #}
   <div class="floating-apply-rail" data-anchor=".hero" inert>
-    <a class="button floating-apply-button" href="{{ t.links.survey }}">{{ t.programs.apply }}</a>
+    <a class="button floating-apply-button" href="{{ t.links.lab }}">{{ t.programs.apply }}</a>
   </div>
 
   {# What the programs stand on, in three lines and three rows: what the
@@ -497,7 +499,7 @@
          then "Dear teachers" opens the intro. #}
       {% set current = t.programs.teachers[0] %}
       <h2 class="display" id="fellowship-title"><span class="offer-kicker">{{ current.kicker }}</span> {{ current.title_html }}</h2>
-      {{ program_offer(current, 'fellowship-title', t.programs.apply_now) }}
+      {{ program_offer(current, 'fellowship-title', t.programs.apply_now, t.links.lab) }}
       {# The way on to the lab's own page, where it exists in this language. #}
       {% if lab_href %}
       <p class="offer-more-line"><a class="text-link offer-more" href="{{ lab_href }}"><span>{{ t.fellowship.more }}</span><svg class="promo-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
@@ -645,7 +647,8 @@
           <svg class="faq-chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="faq-answer">
-          <div class="faq-answer-body">{{ item.a }}</div>
+          {# An answer may point at the general form: {survey} stands for its address. #}
+          <div class="faq-answer-body">{{ item.a.replace('{survey}', t.links.survey) }}</div>
         </div>
       </details>
       {% endfor %}

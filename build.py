@@ -71,7 +71,7 @@ PAGES = {
     # Morim Lab: a page of its own, written like an article, one file per
     # language (src/lab/lab.<lang>.html.j2), so a language goes live when its
     # copy has been reviewed. The landing links to it where it exists.
-    "lab": {"path": "lab/", "lab": "lab/lab", "langs": ("en",), "back": "#audiences"},
+    "lab": {"path": "lab/", "lab": "lab/lab", "langs": ("en", "he"), "back": "#audiences"},
 }
 FEATURE_ID = "research"  # the desk section's id on the landing (template.html.j2)
 

@@ -1,0 +1,122 @@
+{#
+  Morim Lab, the lab's own page (build.py, PAGES): this file is its Hebrew
+  copy and markup, served at /he/lab/. It follows lab.en.html.j2 section by
+  section; a change to one is a change to the other. The Hebrew is a first
+  draft and awaits a native review. The lab's name stays in English, as on
+  the Hebrew landing.
+
+  The page runs: the cover (the name, one sentence, Apply), the team's
+  letter to teachers, what a participant signs up for, who it is for, the
+  people, the questions. Its styles are css/lab.css. Apply leads to the lab's
+  enrollment form (`links.lab`); the P.S. to the general form.
+#}
+{% set title = 'Morim Lab on Lesson Analysis and Design' %}
+{% set description = 'למורים בכיתות ד׳–ט׳ בישראל: שלושה חודשים על בעיה אחת מהשיעורים שלכם, עם מנטור בכל שבוע וקבוצה קטנה של מורים. בחינם, עם מענק לכל משתתף. מתחילים בינואר 2027.' %}
+{% set apply = t.links.lab %}
+{% set questions = [
+  {'q': 'צריך רעיון מוכן?', 'a': 'לא. צריך בעיה אמיתית מהשיעורים שלכם ורצון לרדת לשורשה. לא נדרש ניסיון בפרויקטים, ביזמות או בהובלה.'},
+  {'q': 'כמה זמן זה דורש?', 'a': 'כשמונה שעות בשבוע במשך שלושה חודשים: ליווי אישי של מנטור בכל שבוע, מפגש קבוצתי פעם בשבועיים, מפגש בתל אביב פעם בחודש, והעבודה בשיעורים שלכם.'},
+  {'q': 'באיזו שפה זה מתנהל?', 'a': 'המפגשים הקבוצתיים באנגלית. הליווי האישי בעברית, ברוסית או באנגלית, לפי מה שנוח לכם.'},
+  {'q': 'כמה זה עולה?', 'a': 'כלום. כל המשתתפים מקבלים מענקים כספיים לתמיכה ביוזמה שלהם. גם המנויים לכלי בינה מלאכותית במהלך התוכנית ממומנים.'},
+  {'q': 'ומה לגבי בינה מלאכותית?', 'a': 'המעבדה איננה עוסקת בבינה מלאכותית, והיא לא קורס כלים. אבל אנחנו כן מלמדים אתכם להשתמש היטב בכלי בינה מלאכותית, ואתם מיישמים אותם בבעיה שלכם. העמדה שלנו: מורים שמשתמשים בבינה מלאכותית ומלמדים ילדים להשתמש בה, ולא בינה מלאכותית במקום מורים.'},
+  {'q': 'מה קורה אחרי שמגישים מועמדות?', 'a': 'אנחנו קוראים את הבקשה שלכם ומזמינים אתכם לשיחה עם מישהו מהצוות. הקבוצה קטנה, שנים־עשר עד חמישה־עשר מורים, והיא מתחילה בינואר 2027.'},
+  {'q': 'המעבדה לא מתאימה לי. יש משהו אחר?', 'a': 'בהמשך 2027 ייפתח קורס למורים. <a href="' ~ t.links.survey ~ '">השאירו פרטים</a> ונכתוב לכם כשההרשמה תיפתח.'}
+] %}
+
+{% macro body() -%}
+<section class="lab-cover" id="cover" aria-labelledby="cover-title">
+  <p class="hero-note lab-cover-note"><strong>Morim Lab</strong> נפתחת בינואר 2027. ההשתתפות בחינם, וכל משתתף מקבל <strong>מענק</strong>.</p>
+  <h1 class="display" id="cover-title"><span class="offer-kicker">Morim Fellows</span> Morim Lab <span class="lab-cover-name">on Lesson Analysis and Design</span></h1>
+  <p class="lab-cover-lead">למורים בכיתות ד׳–ט׳: שלושה חודשים על בעיה אחת מהשיעורים שלכם, עם מנטור בכל שבוע ולצד קבוצה קטנה של מורים.</p>
+  <p class="lab-cover-claim">מענק לכל משתתף</p>
+  <p class="lab-cover-action"><a class="button apply-button offer-apply" href="{{ apply }}">{{ t.programs.apply }}</a></p>
+  <p class="lab-cover-terms">מתחילים בינואר 2027 · שלושה חודשים · בחינם</p>
+</section>
+
+<section class="lab-mail" id="letter" aria-labelledby="letter-title">
+  <div class="lab-mail-body">
+    <h2 class="lab-salute" id="letter-title">מורים ומורות יקרים,</h2>
+    <p class="lab-text">אנחנו מקימים קהילה של מורים מחויבים, כדי לחקור ולפתח פרקטיקות חינוכיות טובות יותר לילדי ישראל.</p>
+    <p class="lab-text">אנחנו מאמינים שהדרך להוראה מוצלחת עוברת בניתוח מתמיד של מה שקורה בכיתה וברפלקציה עליו.</p>
+    <p class="lab-text">אנחנו מאמינים שמורים מקצועיים ומחויבים, בעלי כישורים מעשיים ומצוידים בכלי בינה מלאכותית, יכולים ליצור פתרונות קלים ומהירים יותר לבעיות שעולות בכיתות שלהם מדי יום.</p>
+    <p class="lab-text">במעבדה נלמד לזהות את הבעיות האלה בכיתה שלכם ולחפש להן פתרונות.</p>
+    <p class="lab-text">כל המשתתפים מקבלים מענקים כספיים לתמיכה ביוזמה שלהם.</p>
+    <p class="lab-sign">צוות Morim</p>
+    <p class="lab-text lab-ps">נ.ב. זה לא מתאים לכם הפעם? בהמשך 2027 ייפתח קורס למורים. <a href="{{ t.links.survey }}">השאירו פרטים</a> ונכתוב לכם.</p>
+    <p class="lab-mail-action"><a class="button" href="{{ apply }}">{{ t.programs.apply }}</a></p>
+  </div>
+</section>
+
+<section class="lab-means" id="means" aria-labelledby="means-title">
+  <p class="year-kicker">בפועל</p>
+  <h2 class="year-title" id="means-title">למה אתם נרשמים</h2>
+  <ol class="lab-means-list">
+    <li><span class="lab-means-num" aria-hidden="true">1</span><span class="lab-means-text">שלושה חודשים של עבודה משותפת</span><span class="lab-means-note">מינואר 2027, כ-8 שעות בשבוע</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">2</span><span class="lab-means-text">מפגש פנים אל פנים, פעם בחודש</span><span class="lab-means-note">בתל אביב</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">3</span><span class="lab-means-text">מפגש קבוצתי אונליין, פעם בשבועיים</span><span class="lab-means-note">באנגלית, 12–15 מורים</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">4</span><span class="lab-means-text">ליווי אישי של מנטור, בכל שבוע</span><span class="lab-means-note">אונליין, בעברית, ברוסית או באנגלית</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">5</span><span class="lab-means-text">התנסות עצמאית, בשיעורים שלכם</span><span class="lab-means-note">מנסים שינויים עם הכיתה האמיתית שלכם</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">6</span><span class="lab-means-text">מענק לכל משתתף</span><span class="lab-means-note">לתמיכה ביוזמה שלכם</span></li>
+    <li><span class="lab-means-num" aria-hidden="true">7</span><span class="lab-means-text">הכשרה בכלי בינה מלאכותית</span><span class="lab-means-note">המנויים ממומנים במהלך התוכנית</span></li>
+  </ol>
+</section>
+
+<section class="lab-for" id="who" aria-labelledby="for-title">
+  <div class="lab-for-head">
+    <p class="year-kicker">למי זה מיועד</p>
+    <h2 class="year-title" id="for-title">זה אתם?</h2>
+    <p class="lab-for-lead">שנים־עשר עד חמישה־עשר מורים, שעובדים על מוטיבציה וקשב של ילדים.</p>
+  </div>
+  <ul class="lab-for-list">
+    <li><h3>כיתות ד׳–ט׳</h3><p>אתם מלמדים בבית ספר ישראלי, בכיתות הגבוהות של היסודי או בחטיבת הביניים. בכל מקצוע.</p></li>
+    <li><h3>שלוש שנים בהוראה</h3><p>לימדתם בבתי ספר בישראל שלוש שנים לפחות, ואתם מלמדים בכיתה גם עכשיו.</p></li>
+    <li><h3>בעיה אמיתית</h3><p>משהו בשיעורים שלכם לא עובד, ואתם רוצים להבין למה. לא נדרשים רעיון מוכן או פרויקט.</p></li>
+    <li><h3>מוכנים לנסות</h3><p>אתם מוכנים להתבונן מקרוב בשיעורים שלכם יחד עם המעבדה, ולנסות שינויים בשיעורים רגילים, עם הכיתה האמיתית שלכם.</p></li>
+    <li><h3>אנגלית ברמת עבודה</h3><p>המפגשים הקבוצתיים באנגלית. הליווי האישי יכול להיות בעברית, ברוסית או באנגלית.</p></li>
+  </ul>
+  <p class="lab-for-action"><a class="button" href="{{ apply }}">{{ t.programs.apply }}</a></p>
+</section>
+
+<section class="team lab-team" id="people" aria-labelledby="people-title">
+  <div class="lab-team-head">
+    <p class="year-kicker">האנשים שמאחורי המעבדה</p>
+    <h2 class="lab-h2" id="people-title">הצוות</h2>
+  </div>
+  <div class="team-columns people-{{ t.team.people | length }}">
+    {# The team as on the landing, in the same order; the mentors' card
+       sits under the row. #}
+    {% for p in t.team.people %}
+    <article class="person">
+      <img class="portrait" src="{{ root }}assets/{{ p.photo }}" alt="{{ p.name }}" width="420" height="510" loading="lazy">
+      <h3>{% if p.href %}<a href="{{ p.href }}" target="_blank" rel="noreferrer">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+      <p class="person-role">{{ p.role }}</p>
+      <p>{{ p.bio_html }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="team-note">
+    <article class="year-card year-card-next lab-mentors">
+      <h3>מנטורים</h3>
+      <p>כל מורה במעבדה עובד אחד על אחד עם מומחים בחינוך ובטכנולוגיה.</p>
+      <p class="year-next-note">השמות יפורסמו בהמשך</p>
+    </article>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">שאלות</h2>
+  <div class="faq-list">
+    {% for item in questions %}
+    <details class="faq-item" data-state="closed">
+      <summary class="faq-trigger">
+        {{ item.q }}
+        <svg class="faq-chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="faq-answer">
+        <div class="faq-answer-body">{{ item.a }}</div>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{%- endmacro %}

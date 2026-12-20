@@ -1,16 +1,17 @@
 {#
   Morim Lab, the lab's own page at /lab/ (build.py, PAGES): this file is its
-  English copy and markup. A translation is one more file beside it
-  (lab.he.html.j2) and its language in the page's `langs`.
+  English copy and markup. A translation is one more file beside it, as
+  lab.he.html.j2 is, and its language in the page's `langs`; a change to
+  the copy here is a change to make there too.
 
   The page runs: the cover (the name, one sentence, Apply), the team's
   letter to teachers, what a participant signs up for, who it is for, the
-  people, the questions. Its styles are css/lab.css. Apply leads to the same
-  form as the landing, marked `src=lab`.
+  people, the questions. Its styles are css/lab.css. Apply leads to the lab's
+  enrollment form (`links.lab`); the P.S. to the general form.
 #}
 {% set title = 'Morim Lab on Lesson Analysis and Design' %}
 {% set description = 'For teachers of grades 4–9 in Israel: three months on one problem from your own lessons, with a mentor every week and a small group of teachers. Free, with a grant for every participant. Starts January 2027.' %}
-{% set apply = t.links.survey | replace('src=landing', 'src=lab') %}
+{% set apply = t.links.lab %}
 {% set questions = [
   {'q': 'Do I need a ready idea?', 'a': 'No. You need a real problem from your own lessons, and the wish to get to the bottom of it. Experience with projects, entrepreneurship or leadership is not required.'},
   {'q': 'How much time does it take?', 'a': 'About eight hours a week for three months: one-to-one mentoring every week, a group session every two weeks, a meeting in Tel&nbsp;Aviv once a month, and the work in your own lessons.'},
@@ -18,7 +19,7 @@
   {'q': 'What does it cost?', 'a': 'Nothing. All participants receive financial grants to support their initiative. AI subscriptions during the program are paid for as well.'},
   {'q': 'What about AI?', 'a': 'The lab is not about AI, and it is not a tool course. But we do train you to use AI tools well, and you put them to work on your own problem. Our position: teachers who use AI and teach children to use it, not AI in place of teachers.'},
   {'q': 'What happens after I apply?', 'a': 'We read your application and invite you to a conversation with someone from the team. The cohort is small, twelve to fifteen teachers, and starts in January 2027.'},
-  {'q': 'I don’t fit the lab. Is there anything else?', 'a': 'A course for teachers follows later in 2027. Leave your details in the same form and we’ll write when it opens.'}
+  {'q': 'I don’t fit the lab. Is there anything else?', 'a': 'A course for teachers follows later in 2027. <a href="' ~ t.links.survey ~ '">Leave your details</a> and we’ll write when it opens.'}
 ] %}
 
 {% macro body() -%}
@@ -40,7 +41,7 @@
     <p class="lab-text">In the lab, we will learn to identify these problems in your classroom and look for solutions to them.</p>
     <p class="lab-text">All participants receive financial grants to support their initiative.</p>
     <p class="lab-sign">the Morim team</p>
-    <p class="lab-text lab-ps">P.S. Not your case this time? A course for teachers follows later in 2027. <a href="{{ apply }}">Leave your details</a> and we’ll write.</p>
+    <p class="lab-text lab-ps">P.S. Not your case this time? A course for teachers follows later in 2027. <a href="{{ t.links.survey }}">Leave your details</a> and we’ll write.</p>
     <p class="lab-mail-action"><a class="button" href="{{ apply }}">Apply</a></p>
   </div>
 </section>
@@ -94,9 +95,9 @@
   </div>
   <div class="team-note">
     <article class="year-card year-card-next lab-mentors">
-        <h3>Mentors</h3>
-        <p>Every teacher in the lab works one-to-one with experts in education and in tech.</p>
-        <p class="year-next-note">names to be announced</p>
+      <h3>Mentors</h3>
+      <p>Every teacher in the lab works one-to-one with experts in education and in tech.</p>
+      <p class="year-next-note">names to be announced</p>
     </article>
   </div>
 </section>

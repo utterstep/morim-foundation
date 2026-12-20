@@ -199,7 +199,7 @@ test('the fellowship pane is the offer of the open program', () => {
     assert.ok(row, `${page}: offer terms`);
     assertOfferTerms(row[1], current, t);
     // Apply stands outside the terms, centred under them.
-    assert.ok(html.includes(`<a class="button apply-button offer-apply" href="${t.links.survey}" data-apply>${t.programs.apply_now}</a>`), `${page}: apply now`);
+    assert.ok(html.includes(`<a class="button apply-button offer-apply" href="${t.links.lab}" data-apply>${t.programs.apply_now}</a>`), `${page}: apply now`);
     assert.match(html, /<\/article>\s*<a class="button apply-button offer-apply" href="[^"]+" data-apply>/);
     const order = ['fellowship-title', 'offer-terms', 'offer-apply', 'fellowship-intro', 'fellowship-practice'].map((k) => html.indexOf(k));
     assert.deepEqual([...order].sort((a, b) => a - b), order);
@@ -360,7 +360,8 @@ test('the hero is the claim, one Apply, and the years as a list', () => {
     assert.match(t.hero.title_html, /<mark>[^<]+<\/mark>$/, `${page}: the half that stays carries the marker`);
     assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${page}: one h1`);
     assert.ok(hero.includes(`<p class="hero-lead">${t.hero.lead}</p>`), `${page}: lead`);
-    assert.ok(hero.includes(`<a class="button hero-apply" href="${t.links.survey}" data-apply>${t.programs.apply}</a>`), `${page}: Apply`);
+    // The hero's Apply is the lab's: it leads to the lab's enrollment form.
+    assert.ok(hero.includes(`<a class="button hero-apply" href="${t.links.lab}" data-apply>${t.programs.apply}</a>`), `${page}: Apply`);
     assert.ok(hero.includes(`${t.hero.next_label} ${t.programs.teachers[0].next} · <a href="#scholarship">${t.hero.next_terms}</a>`), `${page}: next cohort`);
     const list = new RegExp(`<ol class="hero-years" aria-label="${t.hero.years_aria}">([\\s\\S]*?)</ol>`).exec(hero)?.[1] ?? '';
     const years = [...list.matchAll(/<li class="hero-year" data-tint="([a-z]+)"><span class="hero-year-when"><bdi>([^<]+)<\/bdi><\/span><span class="hero-year-text">([^<]+)<\/span><\/li>/g)];
@@ -403,7 +404,12 @@ test('one primary action: Apply in the hero, the offers and the footer, floating
     const t = JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.json`, import.meta.url), 'utf8'));
     const applies = html.match(/<a class="button[^"]*" href="[^"]+" data-apply>/g) ?? [];
     assert.equal(applies.length, 4, `${page}: hero, two offers, footer`);
-    assert.ok(applies.every((a) => a.includes(`href="${t.links.survey}"`)), `${page}: every Apply leads to the form`);
+    // The hero and the teachers' offer lead to the lab's enrollment form; the coordinators' offer and the footer to the general one.
+    assert.deepEqual(
+      applies.map((a) => /href="([^"]+)"/.exec(a)[1]),
+      [t.links.lab, t.links.lab, t.links.survey, t.links.survey],
+      `${page}: where each Apply leads`,
+    );
     assert.equal((html.match(/class="button hero-apply"/g) ?? []).length, 1, `${page}: one button in the hero`);
     assert.match(html, /<div class="floating-apply-rail" data-anchor="\.hero" inert>\s*<a class="button floating-apply-button" href="[^"]+">[^<]+<\/a>\s*<\/div>/);
     assert.doesNotMatch(html, /floating-apply-button" href="[^"]+" data-apply/);
@@ -534,13 +540,28 @@ test('Morim Lab has a page of its own, in the languages it is written in', () =>
   const html = read('lab/index.html');
   assert.match(html, /<title>Morim Lab on Lesson Analysis and Design · Morim Foundation<\/title>/);
   assert.ok(html.includes('<link rel="canonical" href="https://morim.foundation/lab/">'), 'canonical');
-  for (const lang of ['ru', 'he']) assert.ok(!existsSync(join(site, lang, 'lab')), `no ${lang} build of the lab page`);
-  // The name is one title in two lines; the letter is there once; Apply is marked as coming from the lab page.
+  assert.ok(existsSync(join(site, 'he', 'lab', 'index.html')), 'the Hebrew lab page');
+  assert.ok(!existsSync(join(site, 'ru', 'lab')), 'no ru build of the lab page');
+  // The name is one title in two lines; the letter is there once; Apply leads to the lab's enrollment form.
   assert.match(html, /<h1 class="display" id="cover-title">[\s\S]*?Morim Lab <span class="lab-cover-name">on Lesson Analysis and Design<\/span><\/h1>/);
   assert.equal((html.match(/Dear teachers,/g) ?? []).length, 1);
-  assert.match(html, /href="https:\/\/survey\.morim\.foundation\/s\/join-v1\?src=lab&lang=en"/);
+  assert.match(html, /<a class="button apply-button offer-apply" href="https:\/\/forms\.gle\/KM3tS3tB9vg9WmVC8">/);
   assert.match(html, /<a class="back-float" href="\.\.\/#audiences">/);
-  // The landing leads to it where it exists, and only there.
-  assert.match(read(pages.en), /<a class="text-link offer-more" href="lab\/">/);
-  for (const lang of ['ru', 'he']) assert.doesNotMatch(read(pages[lang]), /offer-more/, `${lang}: no link to a page that is not built`);
+  // The Hebrew page is the same page, right to left: the same sections and questions, the same Apply.
+  const he = read('he/lab/index.html');
+  assert.match(he, /<html lang="he" dir="rtl">/);
+  assert.ok(he.includes('<link rel="canonical" href="https://morim.foundation/he/lab/">'), 'he: canonical');
+  const outline = (page) => (page.match(/<section class="[^"]*" id="[^"]*"/g) ?? []).join(' ');
+  assert.equal(outline(he), outline(html), 'he: the same sections in the same order');
+  const count = (page, re) => (page.match(re) ?? []).length;
+  for (const [what, re] of [['questions', /<details class="faq-item"/g], ['things signed up for', /class="lab-means-num"/g], ['Apply buttons', /href="https:\/\/forms\.gle\/KM3tS3tB9vg9WmVC8"/g]]) {
+    assert.equal(count(he, re), count(html, re), `he: as many ${what}`);
+  }
+  assert.match(he, /<a class="back-float" href="\.\.\/#audiences">/, 'he: back to the Hebrew landing');
+  // Each page is in the other's language menu.
+  assert.match(html, /<a href="\.\.\/he\/lab\/" hreflang="he"/);
+  assert.match(he, /<a href="\.\.\/\.\.\/lab\/" hreflang="en"/);
+  // The landing leads to it where it exists in that language, and only there.
+  for (const lang of ['en', 'he']) assert.match(read(pages[lang]), /<a class="text-link offer-more" href="lab\/">/, `${lang}: links to its lab page`);
+  assert.doesNotMatch(read(pages.ru), /offer-more/, 'ru: no link to a page that is not built');
 });

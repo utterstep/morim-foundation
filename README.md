@@ -80,7 +80,8 @@ written in. The first is the PISA 2025 note at `/pisa-2025/`, in English.
 ### The lab page
 
 Morim Lab has a page of its own at `/lab/`, built like an article: only in
-the languages it is written in.
+the languages it is written in. Today that is English and Hebrew (`/he/lab/`,
+a first draft awaiting a native review).
 
 - Its copy and markup live in `src/lab/lab.<lang>.html.j2`: the title, the
   description, the questions and a `body()` macro (cover, the letter, what a
@@ -88,11 +89,14 @@ the languages it is written in.
   `src/css/lab.css` styles it; the landing loads that stylesheet too, for the
   few blocks its teachers pane shares with the page.
 - It is the `lab` entry of `PAGES` in `build.py`. A translation is one more
-  file (`lab.he.html.j2`) and its language in `langs`. The landing links to
-  the page (the line under Apply in the hero, "How Morim Lab works" in the
-  pane) only in the languages where it exists.
-- Its Apply buttons lead to the landing's form with `src=lab` in place of
-  `src=landing`.
+  file, as `lab.he.html.j2` is, and its language in `langs`. The landing links
+  to the page (the line under Apply in the hero, "How Morim Lab works" in the
+  pane) only in the languages where it exists, so the Russian landing has no
+  such links yet.
+- Its Apply buttons, and the landing's Apply in the hero and the teachers'
+  pane, lead to the lab's enrollment form (`links.lab`); other links keep
+  the general form (`links.survey`), and so do the sentences about the later
+  course (`{survey}` in a landing answer stands for its address).
 - The landing's side of the lab is ordinary copy in `src/i18n/`: the first
   row of `programs.teachers`, `fellowship`, `scholarship`, `faq`.
 

@@ -10,7 +10,8 @@
   "links": {
     "survey": "https://survey.morim.foundation/s/join-v1?src=landing&lang=he",
     "email": "mailto:contact@morim.foundation",
-    "partners": "mailto:contact@morim.foundation?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%D7%A2%D7%9D%20%D7%A7%D7%A8%D7%9F%20Morim"
+    "partners": "mailto:contact@morim.foundation?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%D7%A2%D7%9D%20%D7%A7%D7%A8%D7%9F%20Morim",
+    "lab": "https://forms.gle/KM3tS3tB9vg9WmVC8"
   },
   "switcher": {
     "label": "שפה"
@@ -367,7 +368,7 @@
     "questions": [
       {
         "q": "מהי Morim Lab?",
-        "a": "Morim Lab on Lesson Analysis and Design היא התוכנית שלנו למורים: שלושה חודשים שבהם אתם עובדים על בעיה מהשיעורים שלכם, יחד עם מנטור וקבוצה קטנה של מורים."
+        "a": "Morim Lab on Lesson Analysis and Design היא התוכנית שלנו למורים: שלושה חודשים שבהם אתם עובדים על בעיה מהשיעורים שלכם, יחד עם מנטור וקבוצה קטנה של מורים. <a href=\"lab/\">קראו איך זה עובד.</a>"
       },
       {
         "q": "למי זה מיועד?",
@@ -383,7 +384,7 @@
       },
       {
         "q": "האם יהיה גם קורס?",
-        "a": "כן. בהמשך 2027 ייפתח קורס למורים. השאירו פרטים בטופס ונכתוב לכם כשההרשמה תיפתח."
+        "a": "כן. בהמשך 2027 ייפתח קורס למורים. <a href=\"{survey}\">השאירו פרטים</a> ונכתוב לכם כשההרשמה תיפתח."
       },
       {
         "q": "האם בית ספר או רשות מקומית יכולים לעבוד עם Morim?",
@@ -431,5 +432,5 @@
       }
     ]
   },
-  "_todo_lab": "Morim Lab strings (December 2026) are a first draft and need a native review. hero.lead and meta.description still describe the earlier format."
+  "_todo_lab": "Morim Lab strings (December 2026), Anton Zakharov's lines and the lab page (src/lab/lab.he.html.j2) are a first draft and need a native review. hero.lead and meta.description still describe the earlier format."
 }
