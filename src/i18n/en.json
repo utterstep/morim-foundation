@@ -47,9 +47,7 @@
     "back": "Back",
     "nav_aria": "Main navigation",
     "contact": "Get in touch",
-    "menu": "Menu",
-    "menu_close": "Close",
-    "menu_description": "Choose a language or get in touch."
+    "menu": "Menu"
   },
   "hero": {
     "title_html": "Every year the classroom changes. <mark>The job doesn’t.</mark>",
@@ -205,7 +203,6 @@
   "programs": {
     "heading": "Our programs",
     "running": "Currently running",
-    "pilot_running": "Pilot currently running",
     "pilot_title": "Program Pilot",
     "filter_aria": "Filter programs by location",
     "locations": [
@@ -270,10 +267,6 @@
       "dates": "1.07–1.09.2026",
       "finished": "17 teachers finished the intensive",
       "intro": "The first intensive focused on one tool, inquiry lessons. We surveyed the teachers after it, and again after several weeks of practice with a mentor.",
-      "city": "Tbilisi",
-      "photos_aria": "Photos from the Tbilisi teacher intensive",
-      "landscape_alt": "Teachers in discussion during the Tbilisi intensive",
-      "portrait_alt": "Participants working together on a teaching activity",
       "stats": [
         {
           "value_html": "60<small>%</small><span class=\"arrow\">→</span>25<small>%</small>",
@@ -303,8 +296,7 @@
       "caveat": "Encouraging results, but still from a small group in an unusually friendly setting. We’ll see how they hold up in regular classrooms."
     },
     "join": "Join",
-    "results_soon": "Results coming soon",
-    "banner_more": "Learn more"
+    "results_soon": "Results coming soon"
   },
   "partners": {
     "title": "For schools and partners",
@@ -328,7 +320,6 @@
   "team": {
     "eyebrow": "People behind Morim",
     "title_html": "We’ve spent years<br class=\"desktop-break\"> working in education.<br class=\"desktop-break\"> Now we’re building<br class=\"desktop-break\"> Morim together.",
-    "track_aria": "Foundation team",
     "portrait_pending": "{name} portrait pending",
     "people": [
       {
