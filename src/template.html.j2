@@ -615,7 +615,7 @@
   <section class="team" id="team" aria-labelledby="team-title">
     <p class="eyebrow">{{ t.team.eyebrow }}</p>
     <h2 class="team-title" id="team-title">{{ t.team.title_html }}</h2>
-    <div class="team-columns">
+    <div class="team-columns people-{{ t.team.people | length }}">
       {% for p in t.team.people %}
       <article class="person">
         {% if p.photo %}

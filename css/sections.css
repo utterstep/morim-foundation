@@ -2179,6 +2179,13 @@
   width: calc(100% - 2 * var(--gutter));
   margin: 0 auto;
 }
+/* Four in the row (the team since December 2026; on the lab page, three
+   people and the mentors' card): narrower columns, still one row. */
+@media (min-width: 701px) {
+  .team-columns.people-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .portrait,
 .portrait-placeholder {
   /* Same crop as minimal: a portrait frame at the source photos' own

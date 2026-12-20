@@ -3,7 +3,7 @@
 // component had on top: close on link click, close when the viewport grows
 // past the mobile breakpoint.
 
-import { closeDialog } from './dialog.js?v=84d7d30c';
+import { closeDialog } from './dialog.js?v=e50b9ccd';
 
 /**
  * @param {HTMLDialogElement} menu

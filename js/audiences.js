@@ -3,7 +3,7 @@
 // without JS every pane stays visible. Any same-page link into a hidden pane
 // (#leaders, #program-…) switches the pane first, so the browser can scroll to it.
 
-import { startTabs } from './tabs.js?v=84d7d30c';
+import { startTabs } from './tabs.js?v=e50b9ccd';
 
 /**
  * @param {HTMLElement} root the .audiences section

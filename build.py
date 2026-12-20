@@ -50,7 +50,7 @@ SITE = "https://morim.foundation/"
 LANGS = {
     "en": {"dir": "ltr", "path": "", "name": "English", "linked": True},
     "ru": {"dir": "ltr", "path": "ru/", "name": "Русский", "linked": False},
-    "he": {"dir": "rtl", "path": "he/", "name": "עברית", "linked": False},
+    "he": {"dir": "rtl", "path": "he/", "name": "עברית", "linked": True},
 }
 
 # Pages, by their path under each language's own. The landing is one long
